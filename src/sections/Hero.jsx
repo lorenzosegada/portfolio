@@ -1,10 +1,11 @@
 import { Github, Linkedin, Mail } from "lucide-react";
 import fotoPorfolio from '../assets/image/fotoPorfolio.jpeg';
+import { useLanguage } from "../context/LanguageContext";
 
 const Hero = () => {
+  const { t } = useLanguage();
   const email = "lorenzosegada@gmail.com";
-  const subject = "Contacto desde el portfolio";
-  const body = "Hola Lorenzo,\n\nVi tu portfolio y me gustaría contactarte.\n\nSaludos,";
+  const { mailSubject: subject, mailBody: body } = t.hero;
 
   const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
@@ -16,19 +17,18 @@ const Hero = () => {
       {/* Texto y botones */}
       <div className="flex flex-col space-y-6 w-full md:w-1/2">
         <h1 className="text-[#1A1A1A] dark:text-white text-3xl font-semibold">
-          ¡Hola, soy <span className="text-[#3453ED] dark:text-[#5084FF]">Lorenzo Segada!</span> Desarrollador Full-stack
+          {t.hero.greeting} <span className="text-[#3453ED] dark:text-[#5084FF]">{t.hero.name}</span> {t.hero.role}
         </h1>
         <p className="font-body text-[#4A4A4A] dark:text-[#ffffff] mt-3">
-          Tengo experiencia con React, C# y MySQL, y disfruto diseñando interfaces visualmente atractivas mientras desarrollo soluciones escalables.
-          Mi enfoque de trabajo es detallista y proactivo, siempre buscando maneras de mejorar procesos y colaborar de forma efectiva.
+          {t.hero.description}
         </p>
 
         <div className="flex items-center space-x-6 mt-6">
-          <a href="/CV_LorenzoSegadaLopez.pdf" download>
+          <a href={t.cvFile} download>
             <button className="px-6 py-2 border border-transparent rounded-lg transition duration-300 ease-in-out bg-[#3453ED] text-[#f4f4f4]
            hover:bg-white hover:text-[#3453ED] hover:border-[#3453ED] hover:font-semibold hover:scale-105
             dark:bg-[#5084FF] dark:text-[#ffffff] dark:hover:text-[#5084FF] dark:hover:bg-[#F5F5F5]">
-              Contáctame
+              {t.hero.button}
             </button>
           </a>
 
@@ -59,7 +59,7 @@ const Hero = () => {
         <div className="w-64 h-80 rounded-xl overflow-hidden">
           <img
             src={fotoPorfolio}
-            alt="Foto de portfolio"
+            alt={t.hero.photoAlt}
             className="w-full h-full object-cover"
           />
         </div>

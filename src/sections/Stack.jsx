@@ -1,10 +1,12 @@
 import { useTheme } from "../context/ThemeContext";
+import { useLanguage } from "../context/LanguageContext";
 import TechIcon from "../components/TechIcon"; 
 import icons from "../assets/icons/index";  
 import { motion } from "framer-motion";
 
 const Stack = () => {
   const { theme } = useTheme();
+  const { t } = useLanguage();
   
   const techs = [
     {
@@ -54,7 +56,7 @@ const Stack = () => {
       id="stack"
       className="p-8 bg-white dark:bg-[#161616] border-2 border-[#E0E0E0] dark:border-[#2A2A2A]  rounded-lg mt-3"
     >
-      <h2 className="text-[#3453ED] dark:text-[#5084FF] text-2xl mb-6 ">Tecnologías</h2>
+      <h2 className="text-[#3453ED] dark:text-[#5084FF] text-2xl mb-6 ">{t.stack.title}</h2>
       <div className="grid grid-cols-5 gap-6 place-items-center">
         {techs.map((tech) => (
           <motion.div
